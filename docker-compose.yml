@@ -1,0 +1,11 @@
+
+services:
+  anomaly_detector:
+    build: .
+    container_name: gnn_patchtst_runner
+    volumes:
+      # Mount the current directory to /app in the container so you can edit code and see results without rebuilding
+      - .:/app
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: python main.py

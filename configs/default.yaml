@@ -1,0 +1,34 @@
+# --- Dataset Settings ---
+data:
+  seq_len: 96           # Lookback window length
+  pred_len: 24          # Prediction horizon
+  batch_size: 32
+  num_workers: 4
+
+# --- Graph Settings ---
+graph:
+  num_nodes: 50         # Update this with your actual number of nodes (e.g., sensors, stations)
+  in_features: 1        # Features per node per time step
+
+# --- GNN Settings ---
+gnn:
+  gnn_type: 'sage'      # 'gcn', 'sage', or 'gat'
+  hidden_dim: 64        # Spatial embedding dimension
+  layers: 2
+  dropout: 0.2
+
+# --- PatchTST Settings ---
+patchtst:
+  patch_len: 16
+  stride: 8
+  d_model: 64           # Transformer hidden dimension
+  n_heads: 4            # Number of attention heads
+  e_layers: 2           # Number of encoder layers
+  dropout: 0.2
+
+# --- Training Settings ---
+training:
+  epochs: 100
+  learning_rate: 0.001
+  patience: 10          # Early stopping patience
+  device: 'cuda'        # 'cuda' or 'cpu'
